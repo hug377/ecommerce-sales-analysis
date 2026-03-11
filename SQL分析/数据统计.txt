@@ -1,0 +1,57 @@
+#查看数据总量
+SELECT COUNT(*) AS total_rows
+FROM ecommerce_raw;
+
+SELECT *
+FROM ecommerce_raw
+LIMIT 10;
+
+#检查 Description 缺失
+SELECT COUNT(*) AS missing_description
+FROM ecommerce_raw
+WHERE Description IS NULL
+   OR TRIM(Description) = '';
+
+#检查 CustomerID 缺失
+SELECT COUNT(*) AS missing_customer
+FROM ecommerce_raw
+WHERE CustomerID IS NULL
+   OR TRIM(CustomerID) = '';
+
+# 检查取消订单 (InvoiceNo 以 C 开头)
+SELECT COUNT(*) AS cancel_orders
+FROM ecommerce_raw
+WHERE InvoiceNo LIKE 'C%';
+
+#检查异常数量
+SELECT COUNT(*) AS abnormal_quantity
+FROM ecommerce_raw
+WHERE Quantity <= 0;
+
+#检查异常价格
+SELECT COUNT(*) AS abnormal_price
+FROM ecommerce_raw
+WHERE UnitPrice <= 0;
+
+# 检查重复数据
+SELECT
+    InvoiceNo,
+    StockCode,
+    Description,
+    Quantity,
+    InvoiceDate,
+    UnitPrice,
+    CustomerID,
+    Country,
+    COUNT(*) AS duplicate_count
+FROM ecommerce_raw
+GROUP BY
+    InvoiceNo,
+    StockCode,
+    Description,
+    Quantity,
+    InvoiceDate,
+    UnitPrice,
+    CustomerID,
+    Country
+HAVING COUNT(*) > 1;

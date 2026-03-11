@@ -1,0 +1,23 @@
+DROP TABLE IF EXISTS ecommerce_clean;
+
+# 创建清洗后的分析表
+CREATE TABLE ecommerce_clean AS
+SELECT DISTINCT
+    InvoiceNo,
+    StockCode,
+    Description,
+    Quantity,
+    STR_TO_DATE(InvoiceDate,'%m/%d/%Y %H:%i') AS InvoiceDate,
+    UnitPrice,
+    CustomerID,
+    Country,
+    Quantity * UnitPrice AS Revenue
+FROM ecommerce_raw
+WHERE
+    CustomerID IS NOT NULL
+    AND TRIM(CustomerID) <> ''
+    AND Description IS NOT NULL
+    AND TRIM(Description) <> ''
+    AND Quantity > 0
+    AND UnitPrice > 0
+    AND InvoiceNo NOT LIKE 'C%';

@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS ecommerce_analysis;
+USE ecommerce_analysis;
+
+#创建数据表
+CREATE TABLE ecommerce_raw (
+    InvoiceNo VARCHAR(20),
+    StockCode VARCHAR(20),
+    Description VARCHAR(255),
+    Quantity INT,
+    InvoiceDate VARCHAR(30),
+    UnitPrice DECIMAL(10,3),
+    CustomerID VARCHAR(20),
+    Country VARCHAR(100)
+);

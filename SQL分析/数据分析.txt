@@ -1,0 +1,53 @@
+#查看总经营额
+SELECT
+    ROUND(SUM(Revenue),2) AS GMV,
+    COUNT(DISTINCT InvoiceNo) AS order_count,
+    COUNT(DISTINCT CustomerID) AS customer_count,
+    ROUND(SUM(Revenue)/COUNT(DISTINCT InvoiceNo),2) AS AOV
+FROM ecommerce_clean;
+
+#月度销售趋势
+SELECT
+    DATE_FORMAT(InvoiceDate,'%Y-%m') AS month,
+    SUM(Revenue) AS monthly_revenue,
+    COUNT(DISTINCT InvoiceNo) AS orders
+FROM ecommerce_clean
+GROUP BY month
+ORDER BY month;
+
+#国家销售分析
+SELECT
+    Country,
+    SUM(Revenue) AS revenue,
+    COUNT(DISTINCT InvoiceNo) AS orders
+FROM ecommerce_clean
+GROUP BY Country
+ORDER BY revenue DESC;
+
+# 热销商品
+SELECT
+    Description,
+    SUM(Quantity) AS total_quantity,
+    SUM(Revenue) AS revenue
+FROM ecommerce_clean
+GROUP BY Description
+ORDER BY total_quantity DESC
+LIMIT 10;
+
+#高价值客户
+SELECT
+    CustomerID,
+    COUNT(DISTINCT InvoiceNo) AS order_count,
+    SUM(Revenue) AS total_spent
+FROM ecommerce_clean
+GROUP BY CustomerID
+ORDER BY total_spent DESC
+LIMIT 10;
+
+# 每小时订单分布
+SELECT
+    HOUR(InvoiceDate) AS order_hour,
+    COUNT(DISTINCT InvoiceNo) AS order_count
+FROM ecommerce_clean
+GROUP BY order_hour
+ORDER BY order_hour;
